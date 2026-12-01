@@ -1,0 +1,10 @@
+{
+  // Serves the static site built into out/ (npm run build). No server code is needed.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "srkr-cse-d",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

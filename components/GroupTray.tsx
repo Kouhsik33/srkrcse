@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { motion } from 'motion/react';
 import { useEffect, useState, type CSSProperties } from 'react';
 import type { Photo } from '@/lib/types';
@@ -8,6 +7,7 @@ import { EASE_OUT, SOFT_SPRING } from '@/lib/motion';
 import { beatAt, useIntro } from '@/lib/intro';
 import { useParallax } from './Parallax';
 import { Placeholder } from './Placeholder';
+import { ResponsiveImage } from './ResponsiveImage';
 import styles from './GroupTray.module.css';
 
 /** Most prints laid out at once; any further photos are reachable in the full-size view. */
@@ -101,15 +101,12 @@ export function GroupTray({ photos, visible, onOpen }: Props) {
                 onClick={() => onOpen(i)}
               >
                 {photo.src ? (
-                  <Image
-                    src={photo.src}
+                  <ResponsiveImage
+                    photo={photo}
+                    sizes="(max-width: 640px) 62vw, 380px"
                     alt={photo.caption ?? 'CSE class group photograph'}
-                    fill
-                    sizes="(max-width: 640px) 60vw, 360px"
-                    quality={82}
+                    focus={photo.focus ?? '50% 40%'}
                     priority
-                    draggable={false}
-                    style={{ objectFit: 'cover', objectPosition: photo.focus ?? '50% 40%' }}
                   />
                 ) : (
                   <Placeholder variant="group" label={photo.placeholderLabel ?? 'Group photo'} />

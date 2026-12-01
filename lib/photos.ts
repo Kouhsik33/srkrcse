@@ -1,10 +1,7 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { PHOTO_DETAILS } from '@/data/photo-details';
+import groupPhotos from '@/data/group.json';
 import portraits from '@/data/portraits.json';
 import type { Photo, PhotoCategory } from './types';
-
-const IMAGE_EXT = /\.(jpe?g|png|webp|avif)$/i;
 
 interface PortraitEntry {
   name: string;
@@ -19,25 +16,28 @@ interface PortraitEntry {
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-function listImages(folder: string): string[] {
-  const dir = path.join(process.cwd(), 'public', 'images', folder);
-  try {
-    return fs
-      .readdirSync(dir)
-      .filter((file) => IMAGE_EXT.test(file) && !file.startsWith('.'))
-      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
-  } catch {
-    return [];
-  }
+interface GroupEntry {
+  file: string;
+  base: string;
+  widths: number[];
+  width: number;
+  height: number;
+  blur: string;
 }
 
+/** Group photos come from `npm run photos`, which writes data/group.json. */
 function loadGroup(): Photo[] {
-  return listImages('group').map((file) => {
-    const key = `group/${file}`;
+  return (groupPhotos as GroupEntry[]).map((g) => {
+    const key = `group/${g.file}`;
+    const url = (w: number) => `/media/group/${g.base}-${w}.webp`;
     return {
       id: key,
-      src: `/images/group/${encodeURIComponent(file)}`,
       category: 'group',
+      src: url(g.widths[Math.min(1, g.widths.length - 1)]),
+      srcSet: g.widths.map((w) => `${url(w)} ${w}w`).join(', '),
+      blur: g.blur,
+      width: g.width,
+      height: g.height,
       ...PHOTO_DETAILS[key],
     };
   });

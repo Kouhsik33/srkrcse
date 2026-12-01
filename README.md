@@ -1,48 +1,59 @@
-# CSE — A Collection of Memories
+# CSE-D Memory Wall
 
-A single full-screen page: an endless wall of classmates' college ID cards hanging on lanyards (scroll or drag in any
-direction), the class badge at its centre, and the group photos along the bottom whenever the wall is at rest.
-Click a card to flip it, double-click (or press O) to open it, and use "Find a classmate" to jump to anyone. Built with Next.js 15, React 19 and Motion.
+A single full-screen memory page for SRKR CSE-D (2023–2027): a wall of classmates' college ID cards on lanyards,
+the class badge at the centre, and the group photos along the bottom. It opens with a short scene of the campus
+gate. Built with Next.js 15, React 19 and Motion, exported as a static site for Cloudflare Pages.
+
+## Run locally
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build && npm start
+npm run dev          # http://localhost:3000
+npm run build        # static site in out/
 ```
 
-## Adding photographs
+## Photos
 
-Drop 1–5 group photos (jpg / png / webp / avif) into `public/images/group/`. They are shown in file-name order,
-cropped to 3:2 on the wall and uncropped in the full-size view. Placeholders appear until you add some.
+Photos are resized once, ahead of time, into WebP files in `public/media/`. The originals stay in
+`media-source/` and `zzzz/`, which are never published.
 
-Optional captions and crop positions go in `data/photo-details.ts`. Drift speed, print size variation and the delay before the
-group photos return are constants at the top of `components/InfiniteWall.tsx`; spacing is set in its `measure()` function.
-The page is statically generated, so re-run `npm run build` after adding photos in production.
-
-## Portraits (from Google Drive)
-
-Add files named `NAME - REG` (e.g. `KOUSHIK - T8`) to the shared Drive folder, then:
+**Portraits** (`NAME - REG`, e.g. `KOUSHIK - T8`), from the shared Google Drive folder:
 
 ```bash
-npm run photos          # download new ones, resize, update data/portraits.json
+npm run photos           # download new ones, resize, record face positions, update data/portraits.json
 ```
 
-Other file names are ignored. The folder must stay viewable by "anyone with the link".
-`npm run photos:sync -- --force` re-downloads everything (after replacing a file in place).
-HEIC and PDF files are converted with macOS `sips`, so run this on a Mac.
-If a face is cropped badly, set its `focus` by registration number in `data/photo-details.ts`.
+Files with other names are ignored. The folder must stay viewable by "anyone with the link". HEIC and PDF
+files are converted with macOS `sips`, and face detection uses macOS Vision, so run this on a Mac.
 
-## ID-card wall
+**Group photos** (1–5 wide photos): put the originals in `media-source/group/`, then:
 
-- `components/IdWall.tsx`: the wall, its lanyard physics (swing, twist, breeze, neighbours making room), flipping,
-  opening and find. Physics constants are at the top of the file.
-- `components/IdCard.tsx`: the card front and back. `components/CentralTitle.tsx`: the opening title and class badge.
-- Portraits are cropped around the face automatically; `npm run photos` records face positions using macOS Vision.
+```bash
+npm run photos:build     # resize to 800, 1200 and 1800 px WebP and update data/group.json
+```
 
-## Opening scene
+Photos are shown in file-name order.
 
-"Through the gate, one last time": the campus gate is shut, the class badge is held to the reader,
-it scans green and the gates open onto the wall (about 26 seconds, played at a fifth of normal speed). Any click, tap, key or scroll skips it,
-repeat visits see a 1.5-second version, and devices that ask for less motion get a short fade.
-Beat timings are in `lib/intro.ts`; the gate is `components/GateIntro.tsx`.
+**Captions and crop positions** go in `data/photo-details.ts`. If a portrait's face is cropped badly, set its
+`focus` there by registration number.
 
+After changing photos, run `npm run build` and redeploy.
+
+## Settings
+
+- The opening scene's pace is `SLOW_MOTION` in `lib/intro.ts`. Beat timings are in the same file.
+- Wall physics (swing, twist, breeze) and the drop-in are at the top of `components/IdWall.tsx`.
+- The badge and gate are `components/CentralTitle.tsx` and `components/GateIntro.tsx`.
+
+## Deploying
+
+The site is built to plain files (`output: 'export'`), so it runs on Cloudflare Pages without a server.
+Cache and security headers are in `public/_headers`.
+
+| Setting | Value |
+|---|---|
+| Build command | `npm run build` |
+| Build output directory | `out` |
+| Environment variable | `NODE_VERSION` = `20` |
+
+The site is also marked as not to be indexed by search engines.

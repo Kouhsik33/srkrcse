@@ -8,7 +8,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "photos:sync": "node scripts/sync-drive.mjs",
-    "photos:build": "node scripts/process-photos.mjs",
+    "photos:build": "node scripts/process-photos.mjs && node scripts/process-group.mjs",
     "photos": "npm run photos:sync && npm run photos:build"
   },
   "dependencies": {

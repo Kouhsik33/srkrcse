@@ -1,0 +1,38 @@
+[
+ {
+  "file": "group-01.jpeg",
+  "base": "group-01-29baf5be",
+  "widths": [
+   800,
+   1200,
+   1800
+  ],
+  "width": 4032,
+  "height": 3024,
+  "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwAgCdASoQAAwAA4BaJQBYdsXN7aqhGwp/gAD+kbfLwbrJIKeFSr7NGuA/fXsIssqXkifGRN1CMwglw4Fr7hQTjl87IAjqc/H5si6ilDTzAq4hNp4q6yefZbSRHpmrVxi5sTHNAAA="
+ },
+ {
+  "file": "group-02.jpeg",
+  "base": "group-02-bab2fcd3",
+  "widths": [
+   800,
+   1200,
+   1800
+  ],
+  "width": 9000,
+  "height": 6000,
+  "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAQCdASoQAAsAA4BaJZwAD4tIBh+uAAD+VIFWq4Y65ekFKD96FOJbClVVJaVtYbenD66h58GM2ctVbOsE9aJzbNRLLt3jFmgdgWB2vJgu/44Hfhf0b+8gN2m6QAAA"
+ },
+ {
+  "file": "group-03.jpg",
+  "base": "group-03-c1c1dabe",
+  "widths": [
+   800,
+   1200,
+   1800
+  ],
+  "width": 5712,
+  "height": 4284,
+  "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA4BaJaACdAEOcZY8+oQAAP3jnruRpFijT/BHxKBp866NuYJUsx0CZEi/LrxxwIPhoqRd/RyF9RjpXG0OuRQqiXjh8/r/COdSGeMQAAAA"
+ }
+]

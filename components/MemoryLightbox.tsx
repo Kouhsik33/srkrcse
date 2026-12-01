@@ -1,12 +1,12 @@
 'use client';
 
-import Image from 'next/image';
 import { AnimatePresence, motion, type Variants } from 'motion/react';
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { Photo } from '@/lib/types';
 import { EASE_OUT, SOFT_SPRING, pad2 } from '@/lib/motion';
 import { Placeholder } from './Placeholder';
 import { IdCard } from './IdCard';
+import { ResponsiveImage } from './ResponsiveImage';
 import { Chevron } from './Chevron';
 import styles from './MemoryLightbox.module.css';
 
@@ -97,7 +97,6 @@ interface PanelProps {
 
 function Panel({ variant, index, photos, onChange, onClose }: PanelProps) {
   const [dir, setDir] = useState(0);
-  const [ratios, setRatios] = useState<Record<string, number>>({});
   const closeRef = useRef<HTMLButtonElement>(null);
   const total = photos.length;
   const photo = photos[index] ?? photos[0];
@@ -140,7 +139,8 @@ function Panel({ variant, index, photos, onChange, onClose }: PanelProps) {
     return () => window.removeEventListener('keydown', onKey);
   }, [go, onClose]);
 
-  const ratio = ratios[photo.id] ?? 3 / 2;
+  // the frame takes the photo's own shape, so the whole photo shows without cropping
+  const ratio = photo.width && photo.height ? photo.width / photo.height : 3 / 2;
   const label = variant === 'portrait' ? photo.name ?? photo.placeholderLabel : photo.caption ?? photo.placeholderLabel;
 
   return (
@@ -184,21 +184,12 @@ function Panel({ variant, index, photos, onChange, onClose }: PanelProps) {
               <figure className={styles.frameWrap} onClick={(e) => e.stopPropagation()}>
                 <span className={styles.frame} style={{ '--ar': ratio } as CSSProperties}>
                   {photo.src ? (
-                    <Image
-                      src={photo.src}
+                    <ResponsiveImage
+                      photo={photo}
+                      sizes="(max-width: 640px) 92vw, 1200px"
                       alt={photo.caption ?? 'CSE class group photograph'}
-                      fill
-                      sizes="92vw"
-                      quality={86}
-                      draggable={false}
-                      style={{ objectFit: 'contain' }}
-                      onLoad={(e) => {
-                        const img = e.currentTarget;
-                        if (img.naturalWidth && img.naturalHeight) {
-                          const r = img.naturalWidth / img.naturalHeight;
-                          setRatios((prev) => (prev[photo.id] === r ? prev : { ...prev, [photo.id]: r }));
-                        }
-                      }}
+                      focus="50% 50%"
+                      fit="cover"
                     />
                   ) : (
                     <Placeholder variant="group" label={photo.placeholderLabel ?? 'Group photo'} />

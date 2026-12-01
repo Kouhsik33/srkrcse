@@ -1,0 +1,28 @@
+# dependencies and build output
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# raw source photos (originals, HEIC, PDFs): the site only needs public/media
+media-source
+zzzz
+*.heic
+*.heif
+
+# environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# logs and editor / OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea
+.vscode
+.claude/settings.local.json

@@ -1,0 +1,180 @@
+.wall {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  overflow: clip;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.wall[data-dragging],
+.wall[data-dragging] .press {
+  cursor: grabbing;
+}
+
+.layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.item {
+  position: absolute;
+  width: var(--cw);
+}
+
+.item:hover,
+.item:focus-within,
+.item[data-found='true'] {
+  z-index: 3;
+}
+
+.well {
+  position: relative;
+}
+
+.pend {
+  position: relative;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+/* ---------- lanyard ---------- */
+.lanyard {
+  position: relative;
+  display: block;
+  height: var(--rh);
+}
+
+.ribbon {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(var(--cw) * 0.105);
+  height: var(--rh);
+  margin-left: calc(var(--cw) * -0.0525);
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='120'><text x='4' y='6' transform='rotate(90 4 6)' font-family='Arial' font-size='7.5' font-weight='700' letter-spacing='1.2' fill='rgba(255,255,255,.75)'>SRKR · CSE-D ·</text></svg>") 50% 100% / 100% auto repeat-y,
+    linear-gradient(90deg, #6f222b, #8c2f39 25%, #a8414c 50%, #8c2f39 75%, #6f222b);
+}
+
+/* the lanyard fades out as it rises, with a plain colour gradient (a mask here is costly to draw every frame) */
+.ribbon::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: calc(var(--rh) * 1.6);
+  background: linear-gradient(to top, #8c2f39, rgba(140, 47, 57, 0.55) 45%, rgba(140, 47, 57, 0));
+}
+
+.clip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--cw) * -0.055);
+  z-index: 2;
+  width: calc(var(--cw) * 0.17);
+  height: calc(var(--cw) * 0.135);
+  margin-left: calc(var(--cw) * -0.085);
+  border-radius: calc(var(--cw) * 0.028);
+  background: linear-gradient(180deg, #f3f5f8, #b6bcc5 55%, #8d949e);
+  box-shadow: 0 0.12em 0.2em rgba(0, 0, 0, 0.45), inset 0 0.08em 0 rgba(255, 255, 255, 0.8);
+}
+
+.clip::after {
+  content: '';
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 34%;
+  height: 26%;
+  border-radius: 999px;
+  background: #5c636d;
+}
+
+.body {
+  position: relative;
+}
+
+/* the whole card is one button: Enter flips it, O opens it */
+.press {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--cw) * 0.065);
+  background: transparent;
+  cursor: pointer;
+}
+
+.press:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* ---------- arriving ---------- */
+.drop {
+  opacity: 0;
+  perspective: 900px;
+}
+
+.drop[data-state='show'] {
+  opacity: 1;
+}
+
+/* the opening: every card drops in on its lanyard, rippling out from the centre */
+.drop[data-state='drop'] {
+  animation: drop var(--dur, 1.25s) cubic-bezier(0.2, 1.25, 0.35, 1) var(--d, 0s) both;
+}
+
+/* later arrivals while exploring: a short, quick hang-in */
+.drop[data-state='pop'] {
+  animation: pop 0.6s cubic-bezier(0.2, 1.3, 0.35, 1) var(--d, 0s) both;
+}
+
+@keyframes drop {
+  0% { opacity: 0; transform: translateY(var(--fall, -900px)) rotate(var(--spin, 8deg)); }
+  12% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes pop {
+  0% { opacity: 0; transform: translateY(-30px) scale(0.94); }
+  40% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+
+/* each photo develops like an instant print as its card lands */
+.drop[data-state='drop'] [data-photo] {
+  animation: develop 2.6s ease-out calc(var(--d, 0s) + 0.55s) both;
+}
+
+@keyframes develop {
+  0% { filter: sepia(0.9) brightness(1.75) contrast(0.45) saturate(0.25); }
+  55% { filter: sepia(0.35) brightness(1.15) contrast(0.85); }
+  100% { filter: none; }
+}
+
+/* ---------- find a classmate: everyone else dims ---------- */
+.wall[data-finding='true'] .item:not([data-found='true']) .body {
+  filter: brightness(0.4) saturate(0.6);
+  transition: filter 0.5s;
+}
+
+.body {
+  transition: filter 0.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop[data-state] {
+    animation: none;
+    opacity: 1;
+  }
+}

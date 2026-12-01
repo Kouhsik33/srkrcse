@@ -1,0 +1,63 @@
+:root {
+  --bg: #161b26;
+  --bg-deep: #0c0f17;
+  --surface: #2c2c2c;
+  --text: #e0e4e8;
+  --text-muted: rgba(224, 228, 232, 0.62);
+  --accent: #9abfd8;
+  --accent-soft: rgba(154, 191, 216, 0.18);
+  --paper: #efeae1;
+  --ink: #2a2421;
+  --hairline: rgba(224, 228, 232, 0.14);
+  --glass: rgba(44, 44, 44, 0.42);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

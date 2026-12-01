@@ -1,0 +1,26 @@
+{
+  "name": "cse-memories",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "photos:sync": "node scripts/sync-drive.mjs",
+    "photos:build": "node scripts/process-photos.mjs",
+    "photos": "npm run photos:sync && npm run photos:build"
+  },
+  "dependencies": {
+    "motion": "^12.43.0",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
+  }
+}

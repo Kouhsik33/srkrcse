@@ -1,0 +1,281 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  cursor: zoom-out;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 45%, rgba(154, 191, 216, 0.12), transparent 70%),
+    rgba(9, 11, 18, 0.84);
+  backdrop-filter: blur(18px) saturate(0.8);
+  -webkit-backdrop-filter: blur(18px) saturate(0.8);
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 72px 16px 96px;
+}
+
+.slide {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.slide:active {
+  cursor: grabbing;
+}
+
+/* — portrait — */
+
+.paper {
+  /* sized to the photo's real shape, so nothing is cropped */
+  --fw: max(220px, min(86vw, calc(62dvh * var(--ar)), 640px));
+  position: relative;
+  width: var(--fw);
+  margin: 0;
+  padding: calc(var(--fw) * 0.055) calc(var(--fw) * 0.055) 0;
+  border-radius: 4px;
+  rotate: -1.2deg;
+  background:
+    radial-gradient(ellipse at 30% 0%, rgba(255, 255, 255, 0.6), transparent 60%),
+    linear-gradient(165deg, #f5f1ea 0%, var(--paper) 45%, #e0d9cc 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    0 50px 100px -30px rgba(0, 0, 0, 0.95),
+    0 0 120px -30px rgba(154, 191, 216, 0.45);
+  cursor: default;
+}
+
+.paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.45  0 0 0 0 0.4  0 0 0 0.35 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");
+}
+
+.portraitPhoto {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ar);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 0 14px;
+  color: var(--ink);
+  line-height: 1;
+  text-align: center;
+}
+
+.name b {
+  font-family: var(--font-hand), cursive;
+  font-weight: 600;
+  font-size: clamp(1.6rem, calc(var(--fw) * 0.085), 2.4rem);
+}
+
+.name small {
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  opacity: 0.65;
+}
+
+/* — group — */
+
+.frameWrap {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  cursor: default;
+}
+
+.frame {
+  position: relative;
+  display: block;
+  width: min(90vw, calc(72dvh * var(--ar)));
+  aspect-ratio: var(--ar);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid rgba(154, 191, 216, 0.3);
+  box-shadow:
+    0 60px 120px -30px rgba(0, 0, 0, 0.95),
+    0 0 140px -30px rgba(154, 191, 216, 0.4);
+  transition: width 0.6s var(--ease-out);
+}
+
+.caption {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--text-muted);
+}
+
+/* — chrome — */
+
+.controls {
+  position: absolute;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  cursor: default;
+}
+
+.arrow,
+.close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+.arrow:hover,
+.arrow:focus-visible,
+.close:hover,
+.close:focus-visible {
+  background: rgba(154, 191, 216, 0.16);
+  color: var(--accent);
+  outline: none;
+}
+
+.arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.counter {
+  min-width: 5.5em;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.counter b {
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.close {
+  position: absolute;
+  top: max(20px, env(safe-area-inset-top));
+  right: 20px;
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ---------- an opened ID card, swinging on its lanyard ---------- */
+.hang {
+  --cw: min(320px, 70vw, 44dvh);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  transform-origin: 50% -50vh;
+  animation: swingIn 1.9s both;
+  cursor: default;
+}
+
+@keyframes swingIn {
+  0% { transform: translateY(-110vh) rotate(0deg); }
+  34% { transform: translateY(0) rotate(7deg); }
+  52% { transform: rotate(-4.5deg); }
+  68% { transform: rotate(2.4deg); }
+  84% { transform: rotate(-1deg); }
+  100% { transform: none; }
+}
+
+.hangRibbon {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 46px);
+  width: calc(var(--cw) * 0.11);
+  height: 100vh;
+  margin-left: calc(var(--cw) * -0.055);
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='120'><text x='4' y='6' transform='rotate(90 4 6)' font-family='Arial' font-size='7.5' font-weight='700' letter-spacing='1.2' fill='rgba(255,255,255,.75)'>SRKR · CSE-D ·</text></svg>") 50% 0 / 100% auto repeat-y,
+    linear-gradient(90deg, #6f222b, #8c2f39 25%, #a8414c 50%, #8c2f39 75%, #6f222b);
+}
+
+.hangClip {
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  z-index: 2;
+  width: calc(var(--cw) * 0.17);
+  height: calc(var(--cw) * 0.13);
+  margin-left: calc(var(--cw) * -0.085);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #f3f5f8, #b6bcc5 55%, #8d949e);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.hangCard {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.hangCard:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
+.hangHint {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hang { animation: none; }
+}

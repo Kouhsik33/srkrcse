@@ -1029,6 +1029,25 @@
   ]
  },
  {
+  "name": "Deepak",
+  "reg": "T4",
+  "base": "t4-50dd5779",
+  "widths": [
+   240,
+   480,
+   523
+  ],
+  "width": 523,
+  "height": 391,
+  "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAQCdASoQAAwAA4BaJbACdACVYxaAAP7tslS+Cuq13UX5G3a6R20826MCWFX9pc7r8z6s25kXeIduTUNtk4Fi/RyXBmBEVq/i8Q7zefT58VjDefPBytmq44gAAA==",
+  "face": [
+   0.401,
+   0.356,
+   0.233,
+   0.311
+  ]
+ },
+ {
   "name": "Sai Rama",
   "reg": "T5",
   "base": "t5-6903134d",

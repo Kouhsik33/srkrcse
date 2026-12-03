@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { beatAt, useIntro } from '@/lib/intro';
 import type { ClearZone } from '@/lib/types';
-import { Barcode, Crest } from './IdCard';
+import { Barcode, COLLEGE, Logo } from './IdCard';
 import styles from './CentralTitle.module.css';
 
 const TITLE = 'SRKR - CSE-D';
@@ -55,7 +55,7 @@ export function CentralTitle({ onMeasure, members }: Props) {
   }, [onMeasure, intro.mode]);
 
   return (
-    // above the gate during the scene; below overlays such as the photo viewer once it ends
+    // above the gate during the scene; behind the wall of cards once it ends
     <div className={styles.anchor} data-grounded={intro.done}>
       <div
         key={intro.mode}
@@ -63,13 +63,16 @@ export function CentralTitle({ onMeasure, members }: Props) {
         data-running={running}
         style={{ '--rate': intro.rate } as CSSProperties}
       >
+        <span className={styles.spotlight} aria-hidden />
         <div ref={badgeRef} className={styles.badge} data-badge="">
           <i className={`${styles.rib} ${styles.ribL}`} aria-hidden />
           <i className={`${styles.rib} ${styles.ribR}`} aria-hidden />
           <header>
-            <Crest />
-            <span>SRKR ENGINEERING COLLEGE</span>
-            <span>CLASS IDENTITY CARD</span>
+            <Logo />
+            <div>
+              <b>{COLLEGE}</b>
+              <span>CLASS IDENTITY CARD</span>
+            </div>
           </header>
           <h1 className={styles.badgeTitle}>{TITLE}</h1>
           <p className={styles.badgeYears} aria-label={`Batch ${BATCH.from} to ${BATCH.to}`}>
@@ -80,15 +83,16 @@ export function CentralTitle({ onMeasure, members }: Props) {
           {/* written on from left to right after the gates open, then a blinking cursor */}
           <p className={styles.badgeSign}>
             <motion.span
-              key={playing ? `write-${intro.mode}` : 'written'}
+              // restarted once the scene is running, so the delay uses this visit's real pace
+              key={playing ? `write-${intro.mode}-${running}` : 'written'}
               className={styles.ink}
               initial={playing ? { clipPath: 'inset(-20% 100% -20% -5%)' } : false}
-              animate={{ clipPath: 'inset(-20% -5% -20% -5%)' }}
+              animate={{ clipPath: playing && !running ? 'inset(-20% 100% -20% -5%)' : 'inset(-20% -5% -20% -5%)' }}
               transition={{ delay: signDelay, duration: writeFor, ease: [0.45, 0.05, 0.35, 1] }}
             >
               {SIGN_OFF}
             </motion.span>
-            <span className={styles.cursor} style={{ animationDelay: `${signDelay + writeFor}s` }} aria-hidden />
+            <span key={`cursor-${running}`} className={styles.cursor} style={{ animationDelay: `${signDelay + writeFor}s` }} aria-hidden />
           </p>
           <footer>
             <span>{members} MEMBERS · B.TECH CSE</span>

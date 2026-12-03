@@ -31,6 +31,8 @@ const TWIST = { k: 18, c: 1.6, coupling: 0.9, max: 34 };
 const BREEZE_EVERY_MS: [number, number] = [7000, 10000];
 /** How long a found card glows. */
 const FOUND_MS = 3400;
+/** How far a strap tucks behind the card above it, so no gap shows while the two sway. */
+const STRAP_TUCK = 10;
 
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 
@@ -121,6 +123,9 @@ interface CardHandle {
   well: HTMLDivElement;
   drop: HTMLDivElement;
   pend: HTMLDivElement;
+  ribbon: HTMLElement;
+  /** Strap length last written, in px. */
+  strap: number;
   card: HTMLElement;
   tilt: HTMLElement;
   nameEl: HTMLElement;
@@ -453,6 +458,20 @@ export const IdWall = forwardRef<IdWallHandle, Props>(function IdWall(
           ? `rotate(${(card.th + breeze).toFixed(1)}deg)`
           : `rotate(${(card.th + breeze).toFixed(1)}deg) rotateY(${card.yaw.toFixed(0)}deg)`;
         if (pend !== card.pendT) card.pend.style.transform = card.pendT = pend;
+        // Every strap reaches exactly to what is above it: the card above, or the badge's lower edge.
+        let strap = cellH - cardH + STRAP_TUCK;
+        if (parting) {
+          const above = card.row - 1 <= parting.above ? -parting.up : parting.down;
+          strap += shift - above;
+          const area = zone.current;
+          // the first card below the badge, directly under it, hangs from the badge instead of crossing it
+          if (area && card.row === parting.above + 1 && Math.abs(sx + card.ox - vw / 2) < area.halfWidth) {
+            const toBadge = sy - cardH / 2 - (vh / 2 + area.bottom);
+            strap += (Math.max(0, toBadge) - strap) * Math.min(1, parting.open * 1.5);
+          }
+        }
+        strap = Math.max(0, Math.round(strap));
+        if (strap !== card.strap) card.ribbon.style.height = `${(card.strap = strap)}px`;
       }
 
       if (!paused) {
@@ -736,7 +755,7 @@ interface CardProps {
 
 const Card = memo(function Card(props: CardProps) {
   const { cellKey, col, row, photo, index, left, top, metrics, flipped, found, seen, register, onPress, onKeyOpen, onFocus } = props;
-  const { cardW, cardH, rh } = metrics;
+  const { cardW, cardH, rh, cellH } = metrics;
   const itemRef = useRef<HTMLDivElement>(null);
   const wellRef = useRef<HTMLDivElement>(null);
   const dropRef = useRef<HTMLDivElement>(null);
@@ -757,6 +776,8 @@ const Card = memo(function Card(props: CardProps) {
       well: wellRef.current!,
       drop: dropRef.current!,
       pend: pendRef.current!,
+      ribbon: item.querySelector('[data-ribbon]') as HTMLElement,
+      strap: 0,
       card: item.querySelector('[data-idcard]') as HTMLElement,
       tilt: item.querySelector('[data-tilt]') as HTMLElement,
       nameEl: item.querySelector('[data-name]') as HTMLElement,
@@ -777,7 +798,15 @@ const Card = memo(function Card(props: CardProps) {
     });
   }, [register, cellKey, col, row, name, left, top, cardW, cardH, rh]);
 
-  const style = { left, top, '--cw': `${cardW}px`, '--rh': `${rh}px` } as CSSProperties;
+  // upper rows paint over lower ones, so a lanyard rising from below passes behind the card above it
+  const style = {
+    left,
+    top,
+    zIndex: 100000 - row,
+    '--cw': `${cardW}px`,
+    '--rh': `${rh}px`,
+    '--strap': `${cellH - cardH + STRAP_TUCK}px`,
+  } as CSSProperties;
 
   return (
     <div ref={itemRef} className={styles.item} style={style} data-cell={cellKey} data-found={found}>
@@ -785,7 +814,7 @@ const Card = memo(function Card(props: CardProps) {
         <div ref={dropRef} className={styles.drop}>
           <div ref={pendRef} className={styles.pend}>
             <span className={styles.lanyard} aria-hidden>
-              <i className={styles.ribbon} />
+              <i className={styles.ribbon} data-ribbon="" />
               <i className={styles.clip} />
             </span>
             <div className={styles.body}>

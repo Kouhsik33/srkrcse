@@ -27,12 +27,6 @@
   width: var(--cw);
 }
 
-.item:hover,
-.item:focus-within,
-.item[data-found='true'] {
-  z-index: 3;
-}
-
 .well {
   position: relative;
 }
@@ -54,23 +48,12 @@
   position: absolute;
   left: 50%;
   bottom: 0;
-  width: calc(var(--cw) * 0.105);
-  height: var(--rh);
-  margin-left: calc(var(--cw) * -0.0525);
-  background:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='120'><text x='4' y='6' transform='rotate(90 4 6)' font-family='Arial' font-size='7.5' font-weight='700' letter-spacing='1.2' fill='rgba(255,255,255,.75)'>SRKR · CSE-D ·</text></svg>") 50% 100% / 100% auto repeat-y,
-    linear-gradient(90deg, #6f222b, #8c2f39 25%, #a8414c 50%, #8c2f39 75%, #6f222b);
-}
-
-/* the lanyard fades out as it rises, with a plain colour gradient (a mask here is costly to draw every frame) */
-.ribbon::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 100%;
-  height: calc(var(--rh) * 1.6);
-  background: linear-gradient(to top, #8c2f39, rgba(140, 47, 57, 0.55) 45%, rgba(140, 47, 57, 0));
+  width: calc(var(--cw) * 0.14);
+  /* the wall sets the real length each time the space above changes */
+  height: var(--strap);
+  margin-left: calc(var(--cw) * -0.07);
+  /* the real printed sequence, starting just under the card above: a short gap catches its first part */
+  background: url('/media/brand/strap-full-v4.webp') 50% 10px / 100% auto repeat-y #1580a8;
 }
 
 .clip {

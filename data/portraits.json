@@ -1,5 +1,24 @@
 [
  {
+  "name": "Bodhan",
+  "reg": "M2",
+  "base": "m2-9f2d7820",
+  "widths": [
+   240,
+   480,
+   719
+  ],
+  "width": 719,
+  "height": 948,
+  "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JQBOgA3W1PVuFe+dhHERwAP07IGa++Fu85YQOtbBZjslAoLrQKaqfuVgrQbHZm4Y7jvO8oceFSXl6UQIlFv6zGiRLiC75MDlvDsVhVwaxWjckETHwxgRsc0ZtrMqPVmeF4mqFmitcfsZ/lh4dt/mO+ETDNEDqzkGBAhnSGMAewAAA",
+  "face": [
+   0.428,
+   0.338,
+   0.222,
+   0.168
+  ]
+ },
+ {
   "name": "Chandra",
   "reg": "M3",
   "base": "m3-b45e402d",
@@ -236,6 +255,26 @@
   ]
  },
  {
+  "name": "Navadeep",
+  "reg": "N5",
+  "base": "n5-817d83fc",
+  "widths": [
+   240,
+   480,
+   960,
+   1152
+  ],
+  "width": 1152,
+  "height": 1536,
+  "blur": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADQAwCdASoQABUAPu1orU6ppiSiMAgBMB2JZQCdACHfiHqA6SHIPcgA/ucXQ3XdiC5C//87FxqGJdrOejY53ctcE4XzPUH83TNhCtn7lbN+TDt154nWvchjttYCwpxmhqE+oTscJ2REqsNqrFRO5AAA",
+  "face": [
+   0.377,
+   0.594,
+   0.108,
+   0.081
+  ]
+ },
+ {
   "name": "Rahul",
   "reg": "N6",
   "base": "n6-3a71ce3b",
@@ -373,6 +412,26 @@
    0.283,
    0.235,
    0.192
+  ]
+ },
+ {
+  "name": "Srinivas",
+  "reg": "P4",
+  "base": "p4-44c74036",
+  "widths": [
+   240,
+   480,
+   960,
+   1006
+  ],
+  "width": 1006,
+  "height": 2037,
+  "blur": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAwBACdASoQACAAPu1qrU8ppiQiMAgBMB2JQBWEERhV3ysUIyhgw3SOSoAA/tmqk2BErIU2vR7Eacqffq5zUo0CSg5hPd76SSCy1NkXwlpeyMWHyjDAEfINcZf088JPvz8vDWj2VJgh6HdN5vyTdZFxYiP+Ns1buxZBRypME/iWLiFs8MjAaOit9c3j3cDN3pomVDKSycf3bV3D/Kdu4D54lgX9AIAA",
+  "face": [
+   0.291,
+   0.36,
+   0.359,
+   0.177
   ]
  },
  {
@@ -537,7 +596,7 @@
  {
   "name": "Archana",
   "reg": "Q6",
-  "base": "q6-71c7e220",
+  "base": "q6-f963c13f",
   "widths": [
    240,
    480,
@@ -545,13 +604,13 @@
    1440
   ],
   "width": 1440,
-  "height": 2037,
-  "blur": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAABwBACdASoQABcAPu1iqU2ppaOiMAgBMB2JbACdL1yVgwtSqY3UkNjc79SMAADKJITdnE1cdXRXK5JS4obQpzAGR+0eualrNg8kX6DxerThKEkICVgAxkFUV9Cc/ljYa3Vf6buVC8b9yqAj+p+k8uobGLHlw+HxytoCX+ARgDZ5n6lWueRdEqu63/syImzEjSTOtcFOtxCsjnfyaWGoi82lsfujhS7Fn2f9HTcJH2GET+O/K1D2wP6gNun42pa10BTWT9TwAAA=",
+  "height": 1999,
+  "blur": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAACQBACdASoQABYAPu1iqU2ppaOiMAgBMB2JbACdMoRwAdC4hL0X7eiOcKfBV7AAyVqLTtk5Zo1d6MOu4P7BkOEE4aOspRiRp01LdS+m406riGdH8AQEBFkc/dw4cPRUZ9lciYjmda/ugz1Owv/mUOooguNJVDzF6YFzu5j7TBbjn4cAj4GO6qLHSDIuYU/CXhmkGWOW9X8vtQG8iWR9As2xT64nxlWzun30V1iIrY9bwpTkKrW4O1rInOQs7ZIhfqVwAA==",
   "face": [
-   0.415,
-   0.268,
-   0.245,
-   0.173
+   0.417,
+   0.266,
+   0.244,
+   0.176
   ]
  },
  {
@@ -670,6 +729,26 @@
    0.296,
    0.138,
    0.103
+  ]
+ },
+ {
+  "name": "Aman",
+  "reg": "R5",
+  "base": "r5-a3b1ca54",
+  "widths": [
+   240,
+   480,
+   960,
+   1220
+  ],
+  "width": 1220,
+  "height": 2037,
+  "blur": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAABwBACdASoQABsAPu1iqU2ppaOiMAgBMB2JbACdOUAKlKcjXHMqUjYaTp0YAAD+Ue5lKG1fcjDQQVApHyLcDFJb2nSoAhGQj7cnt38sJLnvezu+0j3vRVTVUTdLbcOoC69dwCpswH3vsTv8sPxIM6ku6bsqGT8AGPJjULVYG/VJk8WhE0m6fcgjOPtkDDZW0EJNa1sLF+dLjw+67zfb4eKpzV2Sywr7HSlN4rdFOUOMuUbT2cs0QSMPZk/qAAAA",
+  "face": [
+   0.472,
+   0.24,
+   0.133,
+   0.079
   ]
  },
  {
@@ -910,6 +989,26 @@
   ]
  },
  {
+  "name": "Niharika",
+  "reg": "T2",
+  "base": "t2-541599e3",
+  "widths": [
+   240,
+   480,
+   960,
+   1238
+  ],
+  "width": 1238,
+  "height": 1279,
+  "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQAwCdASoQABEAPu1iqU2ppaQiMAgBMB2JaABUQobIRUp7ZJwiJgAA/t7pHBcSTEpIxn18EXp91BjF9bWJF3PM2Vs550x1HzSjNXAkwGY9vDrKVxLw5gekc+fWsVRqUEloK9tVd7mKtXBXL3/UgZ31jAAAAA==",
+  "face": [
+   0.499,
+   0.094,
+   0.135,
+   0.131
+  ]
+ },
+ {
   "name": "Ravi Lokesh",
   "reg": "T3",
   "base": "t3-2a1d7357",
@@ -967,6 +1066,26 @@
    0.453,
    0.108,
    0.081
+  ]
+ },
+ {
+  "name": "Jaswanth",
+  "reg": "T7",
+  "base": "t7-15e0c97a",
+  "widths": [
+   240,
+   480,
+   960,
+   1440
+  ],
+  "width": 1585,
+  "height": 1710,
+  "blur": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACwAwCdASoQABEAPu1iqU2ppaOiMAgBMB2JZABUQofZFse5bdAvcAD+ZkhbaErWdhJ/k2qnvnu/MJUc0BFYoPLtkh18+aYRv1MTYwtpCR3ICLNm2rW9zcreUH5h5dI390y7FuAj/jDgPRUDss9lQRGMwSVIXhxAAAA=",
+  "face": [
+   0.45,
+   0.59,
+   0.088,
+   0.082
   ]
  },
  {

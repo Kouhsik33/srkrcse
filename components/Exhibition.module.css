@@ -1,27 +1,23 @@
-.stage {
+/*
+ * Three layers, back to front: the backdrop (0), the class badge (1, CentralTitle) and the
+ * stage with the wall of cards (2). The cards pass in front of the badge.
+ */
+.backdrop {
   position: fixed;
-  inset: 0;
-  overflow: hidden;
-  overflow: clip;
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse 45% 40% at 14% 18%, rgba(154, 191, 216, 0.08), transparent 70%),
-    radial-gradient(ellipse 45% 45% at 88% 86%, rgba(140, 47, 57, 0.22), transparent 70%),
-    radial-gradient(ellipse 70% 60% at 50% 50%, #2c3549, #1b2130 62%, #131722);
-}
-
-/* Soft blue light behind the title. The prints themselves make room for it. */
-.glow {
-  position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 34vmax 24vmax at 50% 50%, rgba(154, 191, 216, 0.16), transparent 100%);
-  animation: breathe 9s ease-in-out infinite;
+  background:
+    radial-gradient(ellipse 45% 40% at 14% 18%, rgba(154, 191, 216, 0.08), transparent 70%),
+    radial-gradient(ellipse 45% 45% at 88% 86%, rgba(140, 47, 57, 0.22), transparent 70%),
+    radial-gradient(ellipse 70% 60% at 50% 50%, #1d3649, #0f1f2d 62%, #0a141e);
 }
 
-@keyframes breathe {
-  0%,
-  100% { opacity: 0.6; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.06); }
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
 }

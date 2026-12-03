@@ -26,7 +26,12 @@ async function readable(file, buf, tmp) {
   const out = path.join(tmp, `${path.basename(file)}.png`);
   const resize = type === 'pdf' ? ['--resampleWidth', '1440'] : [];
   await run('sips', ['-s', 'format', 'png', ...resize, file, '--out', out]);
-  return fs.readFile(out);
+  const converted = await fs.readFile(out);
+  // a photo saved as a PDF sits on a white page: cut those margins off
+  if (type !== 'pdf') return converted;
+  // two steps, because sharp trims before it flattens and the page margins are transparent
+  const onWhite = await sharp(converted).flatten({ background: '#ffffff' }).png().toBuffer();
+  return sharp(onWhite).trim({ background: '#ffffff', threshold: 12 }).png().toBuffer();
 }
 
 await fs.mkdir(OUT, { recursive: true });
@@ -50,7 +55,8 @@ for (const file of files) {
   try {
     const full = path.join(SRC, file);
     const original = await fs.readFile(full);
-    const hash = createHash('sha1').update(VERSION).update(original).digest('hex').slice(0, 8);
+    const recipe = sniff(original) === 'pdf' ? `${VERSION}-trim2` : VERSION;
+    const hash = createHash('sha1').update(recipe).update(original).digest('hex').slice(0, 8);
     const input = await readable(full, original, tmp);
     const upright = await sharp(input).rotate().flatten({ background: '#ffffff' }).raw().toBuffer({ resolveWithObject: true });
     const { width, height } = upright.info;

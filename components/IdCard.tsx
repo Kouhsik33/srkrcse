@@ -10,12 +10,13 @@ import styles from './IdCard.module.css';
 /** Photo window on the card front (6.3em × 7em). */
 const PHOTO_ASPECT = 6.3 / 7;
 
-export const Crest = () => (
-  <svg className={styles.crest} viewBox="0 0 24 28" aria-hidden>
-    <path d="M12 1 22 5v8c0 7-4.5 11.5-10 14C6.5 24.5 2 20 2 13V5z" fill="#c9a46a" />
-    <path d="M12 1 22 5v8c0 7-4.5 11.5-10 14z" fill="#b38e55" />
-    <path d="M6.5 10.5c2-.8 3.8-.6 5.5.6v7.4c-1.7-1.2-3.5-1.4-5.5-.6zM17.5 10.5c-2-.8-3.8-.6-5.5.6v7.4c1.7-1.2 3.5-1.4 5.5-.6z" fill="#fdfdfb" />
-  </svg>
+/** The college name exactly as printed on the card header. */
+export const COLLEGE = 'S R K R ENGINEERING COLLEGE';
+
+export const Logo = () => (
+  // a small fixed file made by scripts/make-brand.mjs, so no image server is needed
+  // eslint-disable-next-line @next/next/no-img-element
+  <img className={styles.logo} src="/media/brand/logo-v4.webp" alt="" decoding="async" draggable={false} />
 );
 
 /** A barcode drawn from a seed, so each classmate's is different but stable. */
@@ -86,9 +87,9 @@ export const IdCard = memo(function IdCard({ photo, widthPx, flipped = false, fo
         <div className={styles.flipper}>
           <div className={`${styles.face} ${styles.front}`}>
             <header>
-              <Crest />
+              <Logo />
               <div>
-                <b>SRKR ENGINEERING COLLEGE</b>
+                <b>{COLLEGE}</b>
                 <small>CLASS OF 2027 · MEMORY CARD</small>
               </div>
             </header>
@@ -109,14 +110,14 @@ export const IdCard = memo(function IdCard({ photo, widthPx, flipped = false, fo
               ) : (
                 <Placeholder variant="portrait" label={photo.placeholderLabel ?? 'Portrait'} />
               )}
-              <i className={styles.seal} aria-hidden />
+              <b className={styles.seal} aria-label={`Register number ${photo.reg}`}>
+                {photo.reg}
+              </b>
             </div>
             <div className={styles.name} data-name={name}>
               {name}
             </div>
-            <div className={styles.meta}>
-              REG <b>{photo.reg}</b> · CSE · SEC D
-            </div>
+            <div className={styles.meta}>B.TECH CSE · SEC D</div>
             <div className={styles.bar}>
               <Barcode seed={photo.reg ?? photo.id} />
               <i className={styles.scan} />

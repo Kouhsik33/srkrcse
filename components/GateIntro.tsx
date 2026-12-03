@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from 'react';
 import { BEATS, beatAt, finishIntro, getIntro, skipIntro, useIntro } from '@/lib/intro';
+import { Logo } from './IdCard';
 import styles from './GateIntro.module.css';
 
 /** Any of these during the scene skips straight to the final frame. */
@@ -79,6 +80,7 @@ export function GateIntro() {
         <div className={`${styles.leaf} ${styles.left}`} />
         <div className={`${styles.leaf} ${styles.right}`} />
         <div className={styles.arch}>
+          <Logo />
           SRKR ENGINEERING COLLEGE
           <small>MAIN GATE · STUDENTS ONLY</small>
         </div>

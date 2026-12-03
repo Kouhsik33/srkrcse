@@ -33,8 +33,8 @@ export function Exhibition({ group, individual }: Props) {
   return (
     <MotionConfig reducedMotion="user">
       <ParallaxProvider>
+        <div className={styles.backdrop} aria-hidden />
         <main className={styles.stage}>
-          <div className={styles.glow} aria-hidden />
           <IdWall
             ref={wall}
             photos={individual}

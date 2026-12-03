@@ -73,6 +73,15 @@
   color: #e6d3a8;
 }
 
+.arch img {
+  display: block;
+  width: clamp(48px, 7vh, 72px);
+  height: auto;
+  margin: 0 auto 8px;
+  padding: 3px;
+  border-radius: 8px;
+}
+
 .arch small {
   display: block;
   margin-top: 4px;

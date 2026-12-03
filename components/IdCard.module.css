@@ -73,23 +73,27 @@
 .front header {
   display: flex;
   align-items: center;
-  gap: 0.4em;
-  padding: 0.5em 0.55em 0.45em;
+  gap: 0.35em;
+  padding: 0.35em 0.4em;
   white-space: nowrap;
   color: #fff;
   background: linear-gradient(135deg, var(--maroon-2), var(--maroon) 60%, #6f222b);
 }
 
-.crest {
+.logo {
   flex: none;
-  width: 1.35em;
-  height: 1.55em;
+  width: 1.65em;
+  height: 1.8em;
+  padding: 0.08em;
+  border-radius: 0.25em;
+  background: #fff;
+  object-fit: contain;
 }
 
 .front header b {
   display: block;
-  font: 700 0.46em/1.2 var(--font-sans), sans-serif;
-  letter-spacing: 0.01em;
+  font: 700 0.42em/1.25 var(--font-sans), sans-serif;
+  letter-spacing: 0;
 }
 
 .front header small {
@@ -115,27 +119,31 @@
   max-width: none;
 }
 
-/* the holographic "27" sticker sits on the photo's corner, so it needs its own layer */
+/* the register number, on a holographic-edged sticker at the photo's corner */
 .seal {
   position: absolute;
-  right: 0.2em;
-  bottom: 0.2em;
-  width: 1.8em;
-  height: 1.8em;
-  border-radius: 50%;
-  background: conic-gradient(from 40deg, #ff8ad8, #8ad8ff, #b5ffb0, #fff59a, #ffb08a, #ff8ad8);
-  box-shadow: 0 0 0 0.12em rgba(255, 255, 255, 0.9), 0 0.15em 0.3em rgba(0, 0, 0, 0.3);
-  opacity: 0.9;
-}
-
-.seal::after {
-  content: '27';
-  position: absolute;
-  inset: 0;
+  right: 0.18em;
+  bottom: 0.18em;
   display: grid;
   place-items: center;
-  font: 700 0.65em var(--font-mono, ui-monospace), monospace;
-  color: rgba(27, 33, 48, 0.75);
+  width: 2.3em;
+  height: 2.3em;
+  border: 0.2em solid transparent;
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--maroon), var(--maroon)) padding-box,
+    conic-gradient(from 40deg, #ff8ad8, #8ad8ff, #b5ffb0, #fff59a, #ffb08a, #ff8ad8) border-box;
+  box-shadow: 0 0 0 0.08em rgba(255, 255, 255, 0.9), 0 0.15em 0.35em rgba(0, 0, 0, 0.4);
+  color: #fff;
+}
+
+.seal {
+  font-family: ui-monospace, Menlo, monospace;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-indent: 0.02em;
+  text-shadow: 0 0.06em 0.1em rgba(0, 0, 0, 0.35);
 }
 
 .name {
@@ -149,24 +157,19 @@
 }
 
 .meta {
-  margin-top: 0.25em;
+  margin-top: 0.35em;
   text-align: center;
-  font: 500 0.56em ui-monospace, Menlo, monospace;
-  letter-spacing: 0.06em;
+  font: 600 0.52em ui-monospace, Menlo, monospace;
+  letter-spacing: 0.08em;
   color: #4a5263;
-}
-
-.meta b {
-  color: var(--maroon);
-  font-weight: 700;
 }
 
 .bar {
   position: absolute;
   left: 0.9em;
   right: 0.9em;
-  bottom: 0.75em;
-  height: 1.55em;
+  bottom: 0.55em;
+  height: 1.3em;
   color: var(--card-ink);
 }
 

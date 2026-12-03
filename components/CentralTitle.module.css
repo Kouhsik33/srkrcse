@@ -6,8 +6,42 @@
   text-align: center;
 }
 
+/* once the scene ends the badge sits behind the cards, which pass in front of it */
 .anchor[data-grounded='true'] {
-  z-index: 20;
+  z-index: 1;
+}
+
+/* a pool of light and a glowing edge keep it the focal point from the background */
+.spotlight {
+  position: absolute;
+  inset: -45% -28%;
+  background: radial-gradient(
+    ellipse closest-side,
+    rgba(201, 220, 238, 0.34) 0%,
+    rgba(154, 191, 216, 0.2) 52%,
+    rgba(201, 164, 106, 0.07) 76%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out);
+}
+
+.anchor[data-grounded='true'] .spotlight {
+  opacity: 1;
+  animation: spotlight 6s ease-in-out infinite;
+}
+
+.anchor[data-grounded='true'] .badge {
+  box-shadow:
+    0 0 0 2px rgba(201, 164, 106, 0.85),
+    0 0 2.4em 0.2em rgba(154, 191, 216, 0.55),
+    0 2em 3.6em -1.4em rgba(0, 0, 0, 0.9);
+}
+
+@keyframes spotlight {
+  0%,
+  100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
 }
 
 .ink {
@@ -74,22 +108,22 @@
   background: #fdfdfb;
   color: #1b2130;
   box-shadow: 0 2em 3.6em -1.4em rgba(0, 0, 0, 0.9), 0 0 4em -1em rgba(154, 191, 216, 0.35);
+  transition: box-shadow 1.2s var(--ease-out);
 }
 
 /* two lanyards run off the top of the screen, leaning in toward the neck */
 .rib {
   position: absolute;
   bottom: calc(100% - 1.1em);
-  width: 1.1em;
+  width: 1.45em;
   height: 100vh;
   transform-origin: 50% 100%;
-  background:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='120'><text x='4' y='6' transform='rotate(90 4 6)' font-family='Arial' font-size='7.5' font-weight='700' letter-spacing='1.2' fill='rgba(255,255,255,.75)'>SRKR · CSE-D ·</text></svg>") 50% 0 / 100% auto repeat-y,
-    linear-gradient(90deg, #6f222b, #8c2f39 25%, #a8414c 50%, #8c2f39 75%, #6f222b);
+  /* the full name sits just above the badge, squeezed a little on short screens */
+  background: url('/media/brand/strap-full-v4.webp') 50% calc(100% - 1.2em) / 100% min(21em, calc(50vh - 8em)) repeat-y #1580a8;
 }
 
-.ribL { left: 5.2em; rotate: 4deg; }
-.ribR { right: 5.2em; rotate: -4deg; }
+.ribL { left: 5em; rotate: 4deg; }
+.ribR { right: 5em; rotate: -4deg; }
 
 .badge header {
   position: relative;
@@ -117,20 +151,31 @@
 .badge header::before { left: 4.75em; }
 .badge header::after { right: 4.75em; }
 
-.badge header svg {
+.badge header img {
   flex: none;
-  width: 1.6em;
-  height: 1.85em;
+  width: 2.7em;
+  height: 2.9em;
+  padding: 0.12em;
+  border-radius: 0.4em;
+  background: #fff;
+  object-fit: contain;
 }
 
-.badge header span {
-  font: 700 0.56em var(--font-sans), sans-serif;
-  letter-spacing: 0.1em;
+.badge header div {
+  text-align: left;
   white-space: nowrap;
 }
 
-.badge header span:last-child {
-  margin-left: auto;
+.badge header b {
+  display: block;
+  font: 700 0.82em/1.25 var(--font-sans), sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.badge header span {
+  display: block;
+  font: 600 0.54em/1.4 var(--font-sans), sans-serif;
+  letter-spacing: 0.22em;
   opacity: 0.85;
 }
 

@@ -234,18 +234,16 @@
   position: absolute;
   left: 50%;
   bottom: calc(100% - 46px);
-  width: calc(var(--cw) * 0.11);
+  width: calc(var(--cw) * 0.12);
   height: 100vh;
-  margin-left: calc(var(--cw) * -0.055);
-  background:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='120'><text x='4' y='6' transform='rotate(90 4 6)' font-family='Arial' font-size='7.5' font-weight='700' letter-spacing='1.2' fill='rgba(255,255,255,.75)'>SRKR · CSE-D ·</text></svg>") 50% 0 / 100% auto repeat-y,
-    linear-gradient(90deg, #6f222b, #8c2f39 25%, #a8414c 50%, #8c2f39 75%, #6f222b);
+  margin-left: calc(var(--cw) * -0.06);
+  background: url('/media/brand/strap-full-v4.webp') 50% calc(100vh - 160px) / 100% auto repeat-y #1580a8;
 }
 
 .hangClip {
   position: absolute;
   left: 50%;
-  top: -10px;
+  top: calc(var(--cw) * -0.1);
   z-index: 2;
   width: calc(var(--cw) * 0.17);
   height: calc(var(--cw) * 0.13);

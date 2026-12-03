@@ -14,7 +14,7 @@
 .shade {
   position: absolute;
   inset: -12vh 0 0;
-  background: radial-gradient(ellipse 60% 75% at 50% 100%, rgba(12, 15, 24, 0.92), rgba(12, 15, 24, 0.55) 55%, transparent 100%);
+  background: radial-gradient(ellipse 60% 75% at 50% 100%, rgba(14, 42, 71, 0.7), rgba(14, 42, 71, 0.35) 55%, transparent 100%);
 }
 
 .row {

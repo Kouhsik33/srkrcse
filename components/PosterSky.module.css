@@ -1,0 +1,84 @@
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #fff;
+}
+
+.campus {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 28vh;
+}
+
+.trails {
+  position: absolute;
+  inset: 0;
+}
+
+.trails path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-dasharray: 3 8;
+  opacity: 0.6;
+}
+
+.plane {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 46px;
+  height: 46px;
+  color: var(--navy);
+  offset-rotate: auto;
+  animation: fly 22s linear infinite;
+  will-change: offset-distance;
+}
+
+@keyframes fly {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+.thing {
+  position: absolute;
+  display: block;
+}
+
+.thing svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.drift {
+  animation: drift 7s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  to { translate: 0 -10px; rotate: 6deg; }
+}
+
+.turn {
+  animation: turn 24s linear infinite;
+}
+
+@keyframes turn {
+  to { rotate: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plane,
+  .drift,
+  .turn {
+    animation: none;
+  }
+  .plane {
+    offset-distance: 45%;
+  }
+}

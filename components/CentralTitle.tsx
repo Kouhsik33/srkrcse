@@ -74,11 +74,13 @@ export function CentralTitle({ onMeasure, members }: Props) {
               <span>CLASS IDENTITY CARD</span>
             </div>
           </header>
-          <h1 className={styles.badgeTitle}>{TITLE}</h1>
-          <p className={styles.badgeYears} aria-label={`Batch ${BATCH.from} to ${BATCH.to}`}>
-            <span>{BATCH.from}</span>
-            <i aria-hidden />
-            <span>{BATCH.to}</span>
+          <div className={styles.strip}>
+            <h1 className={styles.badgeTitle}>{TITLE}</h1>
+          </div>
+          <p className={styles.badgeYears} aria-label={`B.Tech CSE, Section D, batch ${BATCH.from} to ${BATCH.to}`}>
+            <span>B.Tech CSE</span>+<span>Section D</span>+<span>
+              {BATCH.from} → {BATCH.to}
+            </span>
           </p>
           {/* written on from left to right after the gates open, then a blinking cursor */}
           <p className={styles.badgeSign}>

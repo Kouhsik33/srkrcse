@@ -152,8 +152,9 @@
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font: 700 0.95em/1.1 var(--font-sans), sans-serif;
-  letter-spacing: 0.02em;
+  font: 400 0.9em/1.15 var(--font-display), Rockwell, serif;
+  letter-spacing: 0.03em;
+  color: var(--title-blue);
 }
 
 .meta {

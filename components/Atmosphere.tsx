@@ -64,7 +64,7 @@ function Dust({ active }: { active: boolean }) {
         }
         const twinkle = 0.6 + 0.4 * Math.sin(t / 1400 + m.phase * 3);
         ctx.globalAlpha = m.a * twinkle;
-        ctx.fillStyle = m.blue ? '#9ABFD8' : '#E0E4E8';
+        ctx.fillStyle = m.blue ? '#E6F7FA' : '#FFFFFF';
         ctx.beginPath();
         ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
         ctx.fill();

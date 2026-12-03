@@ -1,18 +1,15 @@
 import type { Metadata, Viewport } from 'next';
-import { Caveat, Cormorant_Garamond, Inter } from 'next/font/google';
+import { Alfa_Slab_One, DM_Mono, Figtree, Kalam } from 'next/font/google';
 import './globals.css';
 
-const display = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
-  variable: '--font-display',
-  display: 'swap',
-});
+// "Student" poster look: a chunky slab for titles, a friendly sans for text, real-looking handwriting
+const display = Alfa_Slab_One({ subsets: ['latin'], weight: '400', variable: '--font-display', display: 'swap' });
 
-const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const sans = Figtree({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 
-const hand = Caveat({ subsets: ['latin'], weight: ['500', '600'], variable: '--font-hand', display: 'swap' });
+const hand = Kalam({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-hand', display: 'swap' });
+
+const mono = DM_Mono({ subsets: ['latin'], weight: ['500'], variable: '--font-mono', display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'CSE | A Collection of Memories',
@@ -22,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0C1822',
+  themeColor: '#22AEC4',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -30,7 +27,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${hand.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${hand.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -6,20 +6,43 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 5px 5px 12px;
-  border-radius: 999px;
-  background: rgba(20, 24, 36, 0.78);
-  border: 1px solid var(--hairline);
-  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  padding: 5px 5px 5px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--navy);
+  box-shadow: 0 10px 24px -12px rgba(14, 42, 71, 0.6);
+}
+
+/* the poster's handwritten brackets around the box */
+.find::before,
+.find::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 8px;
+  border: 2px solid var(--navy);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.find::before {
+  left: 3px;
+  border-right: 0;
+  border-radius: 7px 0 0 7px;
+}
+
+.find::after {
+  right: 3px;
+  border-left: 0;
+  border-radius: 0 7px 7px 0;
 }
 
 .find svg {
   flex: none;
   width: 16px;
   height: 16px;
-  color: var(--text-muted);
+  color: var(--navy);
 }
 
 .find input {
@@ -28,31 +51,31 @@
   border: 0;
   outline: none;
   background: transparent;
-  color: var(--text);
-  font: 14px var(--font-sans), sans-serif;
+  color: var(--navy);
+  font: 700 16px var(--font-hand), cursive;
 }
 
 .find input::placeholder {
-  color: var(--text-muted);
+  color: #4f6b8a;
 }
 
 .find:focus-within {
-  border-color: rgba(154, 191, 216, 0.6);
+  box-shadow: 0 0 0 3px rgba(29, 79, 156, 0.35), 0 10px 24px -12px rgba(14, 42, 71, 0.6);
 }
 
 .find button {
+  margin-right: 6px;
   padding: 7px 14px;
   border: 0;
   border-radius: 999px;
-  background: #c9a46a;
-  color: #1b1407;
-  font-weight: 600;
-  font-size: 13px;
+  background: var(--ink-blue);
+  color: #fff;
+  font: 800 13px var(--font-sans), sans-serif;
   cursor: pointer;
 }
 
 .find button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--navy);
   outline-offset: 2px;
 }
 

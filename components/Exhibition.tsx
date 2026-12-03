@@ -11,6 +11,10 @@ import { GateIntro } from './GateIntro';
 import { IdWall, type IdWallHandle } from './IdWall';
 import { MemoryLightbox, type FocusState } from './MemoryLightbox';
 import { ParallaxProvider } from './Parallax';
+import { PosterSky } from './PosterSky';
+import { FloatingNote } from './FloatingNote';
+import { ShirtsBar } from './shirts/ShirtsBar';
+import { ShirtsProvider, useShirts } from './shirts/ShirtsHub';
 import styles from './Exhibition.module.css';
 
 interface Props {
@@ -18,7 +22,16 @@ interface Props {
   individual: Photo[];
 }
 
-export function Exhibition({ group, individual }: Props) {
+export function Exhibition(props: Props) {
+  return (
+    <ShirtsProvider photos={props.individual}>
+      <Wall {...props} />
+    </ShirtsProvider>
+  );
+}
+
+function Wall({ group, individual }: Props) {
+  const shirts = useShirts();
   const [focus, setFocus] = useState<FocusState | null>(null);
   const [scrolling, setScrolling] = useState(false);
   const [titleZone, setTitleZone] = useState<ClearZone | null>(null);
@@ -33,12 +46,14 @@ export function Exhibition({ group, individual }: Props) {
   return (
     <MotionConfig reducedMotion="user">
       <ParallaxProvider>
-        <div className={styles.backdrop} aria-hidden />
+        <div className={styles.backdrop} aria-hidden>
+          <PosterSky />
+        </div>
         <main className={styles.stage}>
           <IdWall
             ref={wall}
             photos={individual}
-            paused={focus !== null}
+            paused={focus !== null || shirts.isOpen}
             keepClear={titleZone}
             onOpen={openPortrait}
             onScrollingChange={setScrolling}
@@ -57,6 +72,8 @@ export function Exhibition({ group, individual }: Props) {
         <GateIntro />
         <CentralTitle onMeasure={setTitleZone} members={individual.length} />
         <FindClassmate photos={individual} hidden={focus !== null} onFind={find} />
+        <ShirtsBar hidden={focus !== null} />
+        <FloatingNote hidden={focus !== null || scrolling || shirts.isOpen} />
       </ParallaxProvider>
     </MotionConfig>
   );

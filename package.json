@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "photos:sync": "node scripts/sync-drive.mjs",
     "photos:build": "node scripts/process-photos.mjs && node scripts/process-group.mjs",
-    "photos": "npm run photos:sync && npm run photos:build"
+    "photos": "npm run photos:sync && npm run photos:build",
+    "preview": "npm run build && npx --yes -p node@20 -p wrangler@4 -- wrangler dev --port 8787"
   },
   "dependencies": {
     "motion": "^12.43.0",

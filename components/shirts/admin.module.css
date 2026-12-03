@@ -1,0 +1,258 @@
+.page {
+  height: 100%;
+  overflow-y: auto;
+  padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left));
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: var(--font-sans), sans-serif;
+}
+
+.page h1,
+.page h2 {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-weight: 600;
+}
+
+.page p {
+  margin: 0;
+  color: var(--text-muted);
+  max-width: 75ch;
+}
+
+.login {
+  max-width: 360px;
+  margin: 12vh auto 0;
+  display: grid;
+  gap: 10px;
+}
+
+.top {
+  display: grid;
+  gap: 6px;
+}
+
+.note {
+  color: #8fe3b8 !important;
+}
+
+.err {
+  color: #ff9a9a !important;
+}
+
+.card {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--hairline);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.page input,
+.page button {
+  font: 14px var(--font-sans), sans-serif;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--hairline);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+}
+
+.page button {
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.page button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.page button:focus-visible,
+.page input:focus-visible {
+  outline: 2px solid #c9a46a;
+  outline-offset: 2px;
+}
+
+.danger {
+  background: #b3323f !important;
+  border-color: #b3323f !important;
+}
+
+.search {
+  max-width: 320px;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.tableWrap table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tableWrap th,
+.tableWrap td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.tableWrap th {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.tableWrap tr[data-hidden] td {
+  opacity: 0.6;
+}
+
+.tag {
+  margin-left: 8px;
+  font-size: 11px;
+  color: #f3c98a;
+}
+
+.warn {
+  color: #f3c98a;
+}
+
+.codeNow {
+  color: var(--text);
+  font-family: ui-monospace, Menlo, monospace;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.page .pin {
+  width: 90px;
+}
+
+/* ---------- shirt preview ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: max(12px, env(safe-area-inset-top)) 12px 12px;
+  background: rgba(4, 9, 14, 0.82);
+}
+
+.sheet {
+  width: min(1080px, 100%);
+  height: min(820px, 100%);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  border-radius: 16px;
+  border: 1px solid var(--hairline);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.sheetHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.page .sheetHead button.on {
+  background: #1580a8;
+  border-color: #1580a8;
+  color: #fff;
+}
+
+.sheetBody {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+
+.shirt {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 10px;
+}
+
+.side {
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 14px;
+  border-left: 1px solid var(--hairline);
+}
+
+@media (max-width: 760px) {
+  .sheet {
+    height: 100%;
+  }
+  .sheetBody {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .side {
+    border-left: 0;
+    border-top: 1px solid var(--hairline);
+  }
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.list li {
+  display: grid;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+}
+
+.list li[data-on] {
+  border-color: #c9a46a;
+}
+
+.page .pickRow {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  white-space: normal;
+}
+
+.pickRow em {
+  font-size: 11px;
+  color: #f3c98a;
+}

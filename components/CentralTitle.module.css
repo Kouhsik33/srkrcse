@@ -17,9 +17,9 @@
   inset: -45% -28%;
   background: radial-gradient(
     ellipse closest-side,
-    rgba(201, 220, 238, 0.34) 0%,
-    rgba(154, 191, 216, 0.2) 52%,
-    rgba(201, 164, 106, 0.07) 76%,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.25) 52%,
+    rgba(255, 246, 201, 0.12) 76%,
     transparent 100%
   );
   opacity: 0;
@@ -33,8 +33,8 @@
 
 .anchor[data-grounded='true'] .badge {
   box-shadow:
-    0 0 0 2px rgba(201, 164, 106, 0.85),
-    0 0 2.4em 0.2em rgba(154, 191, 216, 0.55),
+    0 0 0 3px #ffffff,
+    0 0 2.4em 0.2em rgba(255, 255, 255, 0.55),
     0 2em 3.6em -1.4em rgba(0, 0, 0, 0.9);
 }
 
@@ -105,9 +105,9 @@
   position: relative;
   width: 24em;
   border-radius: 1em;
-  background: #fdfdfb;
-  color: #1b2130;
-  box-shadow: 0 2em 3.6em -1.4em rgba(0, 0, 0, 0.9), 0 0 4em -1em rgba(154, 191, 216, 0.35);
+  background: #ffffff;
+  color: var(--navy);
+  box-shadow: 0 2em 3.6em -1.4em rgba(14, 42, 71, 0.75), 0 0 4em -1em rgba(255, 255, 255, 0.45);
   transition: box-shadow 1.2s var(--ease-out);
 }
 
@@ -180,30 +180,55 @@
 }
 
 .badgeTitle {
-  margin: 0.45em 0 0;
+  margin: 0;
   text-align: center;
   white-space: nowrap;
-  font: 600 3.2em/1.05 var(--font-display), 'Times New Roman', serif;
-  letter-spacing: 0.03em;
-  color: #1b2130;
+  font: 400 2.85em/1.05 var(--font-display), Rockwell, serif;
+  letter-spacing: 0.01em;
+  color: var(--title-blue);
+  -webkit-text-stroke: 0.05em #fff;
+  paint-order: stroke fill;
+  text-shadow: 0 0.07em 0 rgba(20, 56, 111, 0.22);
 }
 
+/* the title sits on a strip of ruled notebook paper, as on the poster */
+.strip {
+  position: relative;
+  margin: 0.7em 1em 0;
+  padding: 0.25em 0 0.15em 0.6em;
+  border-radius: 0.2em;
+  background:
+    repeating-linear-gradient(0deg, #9cc2e6 0 1px, transparent 1px 0.7em),
+    #fbfdff;
+}
+
+.strip::before {
+  content: '';
+  position: absolute;
+  left: 0.9em;
+  top: 0;
+  bottom: 0;
+  width: 0.12em;
+  background: var(--margin-pink);
+}
+
+/* (B.Tech CSE) + (Section D) + (2023 → 2027), in the poster's handwritten credit brackets */
 .badgeYears {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 0.8em;
-  margin: 0;
-  font: 600 0.8em ui-monospace, Menlo, monospace;
-  letter-spacing: 0.35em;
-  color: #4a5263;
-  font-variant-numeric: tabular-nums;
+  flex-wrap: wrap;
+  gap: 0.35em;
+  margin: 0.55em 0 0;
+  font: 700 0.95em var(--font-hand), cursive;
+  color: #3b5a85;
 }
 
-.badgeYears i {
-  width: 2.6em;
-  height: 0.08em;
-  background: #8c2f39;
+.badgeYears span {
+  padding: 0 0.45em;
+  border-left: 0.09em solid currentColor;
+  border-right: 0.09em solid currentColor;
+  border-radius: 0.35em;
 }
 
 .badgeSign {
@@ -213,8 +238,8 @@
   gap: 0.15em;
   margin: 0.15em 0 0;
   rotate: -3deg;
-  font: 600 2.1em/1.1 var(--font-hand), cursive;
-  color: #1f3a93;
+  font: 700 1.9em/1.15 var(--font-hand), cursive;
+  color: var(--ink-blue);
 }
 
 .badge footer {
@@ -224,8 +249,8 @@
   gap: 1em;
   margin-top: 0.6em;
   padding: 0.6em 1.2em 0.8em;
-  border-top: 0.06em dashed #c5c8cf;
-  font: 600 0.6em ui-monospace, Menlo, monospace;
+  border-top: 0.06em dashed #bcd3e3;
+  font: 500 0.6em var(--font-mono), ui-monospace, monospace;
   letter-spacing: 0.14em;
   color: #5b6474;
   white-space: nowrap;

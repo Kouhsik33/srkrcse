@@ -1,0 +1,99 @@
+/* top centre, between the Find box and the shirt buttons; under the Find box on phones */
+.slot {
+  position: fixed;
+  left: 50%;
+  top: max(18px, env(safe-area-inset-top));
+  z-index: 29;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .slot {
+    left: max(16px, env(safe-area-inset-left));
+    top: calc(max(16px, env(safe-area-inset-top)) + 54px);
+    translate: none;
+    max-width: calc(100vw - 140px);
+  }
+}
+
+.note {
+  display: block;
+}
+
+.toast,
+.pill,
+.meter,
+.ticket {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 10px 24px -12px rgba(14, 42, 71, 0.65);
+  color: var(--navy);
+}
+
+.toast {
+  padding: 6px 12px 6px 6px;
+  border-radius: 14px;
+  background: #fff;
+  font: 600 13px var(--font-sans), sans-serif;
+}
+
+.toast img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.toast b {
+  color: #2e9e5b;
+}
+
+.pill {
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  font: 700 16px var(--font-hand), cursive;
+  white-space: nowrap;
+}
+
+.meter {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  width: 180px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #fff;
+  font: 700 12px var(--font-sans), sans-serif;
+}
+
+.meter i {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #e46b7a, #f3b23c 60%, #2e9e5b) 0 0 / 75% 100% no-repeat, #e6edf4;
+}
+
+.meter small {
+  font: 700 12px var(--font-hand), cursive;
+  color: #2e9e5b;
+}
+
+.ticket {
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: #fff7e0;
+  border: 1.5px dashed #c79a3c;
+  color: #4a3410;
+  font: 500 10px var(--font-mono), monospace;
+  letter-spacing: 0.06em;
+  rotate: 2deg;
+}
+
+.ticket b {
+  display: block;
+  font: 400 14px var(--font-display), serif;
+  letter-spacing: 0;
+  color: #8c2f39;
+}

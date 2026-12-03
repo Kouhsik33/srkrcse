@@ -1,10 +1,22 @@
 {
-  // Serves the static site built into out/ (npm run build). No server code is needed.
+  // The static site built into out/ (npm run build), plus a small Worker for /api/*,
+  // which stores signature-shirt data in a free D1 database. Setup steps: README.md.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "srkr-cse-d",
   "compatibility_date": "2026-11-29",
+  "main": "worker/index.ts",
   "assets": {
     "directory": "./out",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // only the API reaches the Worker; every other request is a plain file
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "srkr-cse-d",
+      "database_id": "dfddde7c-a728-4d2b-9e9b-c28ea9d789c8"
+    }
+  ]
 }

@@ -13,7 +13,7 @@
   z-index: 65;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 75% 70% at 50% 50%, transparent 55%, rgba(6, 8, 14, 0.3) 85%, rgba(4, 5, 10, 0.58) 100%);
+    radial-gradient(ellipse 80% 75% at 50% 50%, transparent 60%, rgba(20, 56, 111, 0.12) 88%, rgba(20, 56, 111, 0.24) 100%);
 }
 
 .grain {

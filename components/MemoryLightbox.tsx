@@ -8,6 +8,7 @@ import { Placeholder } from './Placeholder';
 import { IdCard } from './IdCard';
 import { ResponsiveImage } from './ResponsiveImage';
 import { Chevron } from './Chevron';
+import { useShirts } from './shirts/ShirtsHub';
 import styles from './MemoryLightbox.module.css';
 
 export interface FocusState {
@@ -46,6 +47,8 @@ const OPEN_CARD_PX = 320;
 /** A classmate's ID card pulled out large; it swings in on its lanyard and flips on click. */
 function HangingCard({ photo }: { photo: Photo }) {
   const [flipped, setFlipped] = useState(false);
+  const { session, openShirt } = useShirts();
+  const own = session?.reg === photo.reg;
   return (
     <div className={styles.hang} onClick={(e) => e.stopPropagation()}>
       <span className={styles.hangRibbon} aria-hidden />
@@ -60,6 +63,11 @@ function HangingCard({ photo }: { photo: Photo }) {
         <IdCard photo={photo} widthPx={OPEN_CARD_PX} flipped={flipped} seen />
       </button>
       <p className={styles.hangHint}>Click the card to see the back</p>
+      {photo.reg && (
+        <button type="button" className={styles.shirtBtn} onClick={() => openShirt(photo.reg!)}>
+          {own ? 'Open my shirt' : `Sign ${photo.name?.split(' ')[0]}'s shirt`}
+        </button>
+      )}
     </div>
   );
 }

@@ -1,6 +1,15 @@
 :root {
-  --bg: #0c1822;
-  --bg-deep: #08111a;
+  /* deep poster navy: panels and overlays */
+  --bg: #0e2a47;
+  --bg-deep: #0a1f36;
+  /* the poster sky */
+  --sky-top: #1fa9c1;
+  --sky-mid: #56c6d2;
+  --sky-bottom: #c9ece1;
+  --title-blue: #2d63b8;
+  --ink-blue: #1d4f9c;
+  --navy: #14386f;
+  --margin-pink: #e46b7a;
   --surface: #2c2c2c;
   --text: #e0e4e8;
   --text-muted: rgba(224, 228, 232, 0.62);
@@ -12,6 +21,8 @@
   --glass: rgba(44, 44, 44, 0.42);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: dark;
+  /* Alfa Slab One has one weight; never fake a bolder one */
+  font-synthesis: none;
 }
 
 *,

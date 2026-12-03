@@ -277,3 +277,21 @@
 @media (prefers-reduced-motion: reduce) {
   .hang { animation: none; }
 }
+
+/* opens this classmate's signature shirt */
+.shirtBtn {
+  margin-top: 2px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #1580a8;
+  color: #fff;
+  font: 700 14px var(--font-sans), sans-serif;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.8);
+}
+
+.shirtBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

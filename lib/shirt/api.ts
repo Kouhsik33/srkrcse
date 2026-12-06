@@ -121,6 +121,7 @@ export const api = {
   deleteEntry: (token: string, shirt: string) => call('DELETE', `/shirt/${shirt}/entry`, { token }),
   hide: (token: string, shirt: string, id: number, hidden: boolean) => call('POST', `/shirt/${shirt}/hide`, { token, body: { id, hidden } }),
   leaderboard: () => call<{ total: number; rows: BoardRow[] }>('GET', '/leaderboard'),
+  signatures: () => call<{ signatures: Record<string, Signature> }>('GET', '/signatures'),
   activity: () => call<{ total: number; recent: { author: string; shirt: string; at: number }[] }>('GET', '/activity'),
   admin: {
     overview: (key: string) =>

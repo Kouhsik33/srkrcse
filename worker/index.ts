@@ -348,6 +348,17 @@ async function route(request: Request, env: Env, path: string): Promise<Response
     return json({ total: CLASS.size - 1, rows: [...rows.values()] }, 200, { 'cache-control': 'public, max-age=15' });
   }
 
+  if (path === '/api/signatures' && method === 'GET') {
+    // each classmate's drawn signature, for the back of their ID pass
+    const { results } = await env.DB.prepare(`SELECT reg, sig_d, sig_w FROM accounts WHERE sig_d IS NOT NULL AND blocked = 0`).all<{
+      reg: string;
+      sig_d: string;
+      sig_w: number;
+    }>();
+    const signatures = Object.fromEntries(results.filter((r) => CLASS.has(r.reg)).map((r) => [r.reg, { d: r.sig_d, w: r.sig_w }]));
+    return json({ signatures }, 200, { 'cache-control': 'public, max-age=60' });
+  }
+
   if (path === '/api/activity' && method === 'GET') {
     // the floating note on the wall: the latest signings and a running total
     const visible = `FROM entries e LEFT JOIN accounts a ON a.reg = e.author WHERE e.hidden = 0 AND COALESCE(a.blocked, 0) = 0`;

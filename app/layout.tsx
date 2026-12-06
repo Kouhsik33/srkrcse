@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Alfa_Slab_One, DM_Mono, Figtree, Kalam } from 'next/font/google';
+import { Alfa_Slab_One, DM_Mono, Figtree, Kalam, Syne } from 'next/font/google';
 import './globals.css';
 
 // "Student" poster look: a chunky slab for titles, a friendly sans for text, real-looking handwriting
@@ -10,6 +10,9 @@ const sans = Figtree({ subsets: ['latin'], variable: '--font-sans', display: 'sw
 const hand = Kalam({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-hand', display: 'swap' });
 
 const mono = DM_Mono({ subsets: ['latin'], weight: ['500'], variable: '--font-mono', display: 'swap' });
+
+// classmates' names on their ID passes
+const pass = Syne({ subsets: ['latin'], weight: ['700', '800'], variable: '--font-pass', display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'CSE | A Collection of Memories',
@@ -27,7 +30,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${hand.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${hand.variable} ${mono.variable} ${pass.variable}`}>
       <body>{children}</body>
     </html>
   );

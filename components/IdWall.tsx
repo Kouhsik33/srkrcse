@@ -761,7 +761,7 @@ const Card = memo(function Card(props: CardProps) {
   const dropRef = useRef<HTMLDivElement>(null);
   const pendRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const name = (photo.name ?? photo.placeholderLabel ?? '').toUpperCase();
+  const name = photo.name ?? photo.placeholderLabel ?? '';
 
   useLayoutEffect(() => {
     const item = itemRef.current!;

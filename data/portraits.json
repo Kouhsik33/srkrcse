@@ -417,20 +417,21 @@
  {
   "name": "Pawan",
   "reg": "P3",
-  "base": "p3-b2a0b130",
+  "base": "p3-0a0fe203",
   "widths": [
    240,
    480,
-   580
+   960,
+   1440
   ],
-  "width": 580,
-  "height": 800,
-  "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBACdASoQABYAPu1iqU2ppaOiMAgBMB2JQBdgAlRmkwGCqcm+WWw6gAD6/v2SSfky5muykRSYCrhiNkC8CMb0xdQDFvLAKeulLTgF3tJ+HoRKJXHETBeHefMcj4Q3GrNfpRaheNy8KOTlm+GOVl4SwEU+/xQ9KrzKD3vsxSMnW/ybfqjqO3fCrh38AAAA",
+  "width": 2336,
+  "height": 1946,
+  "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAA0AA4BaJYwCdAEOujfyYgAA/t9JATxS4IR5vj9xvnvZNJnecflFtSWj5AzNWTsDha7F2n/vwgAA",
   "face": [
-   0.391,
-   0.451,
-   0.498,
-   0.361
+   0.418,
+   0.688,
+   0.106,
+   0.128
   ]
  },
  {

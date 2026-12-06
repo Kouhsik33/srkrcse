@@ -751,25 +751,6 @@
   ]
  },
  {
-  "name": "Salman",
-  "reg": "R4",
-  "base": "r4-baefb42e",
-  "widths": [
-   240,
-   480,
-   540
-  ],
-  "width": 540,
-  "height": 800,
-  "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JYgC7MoACiVXhdqNeOqLO9YWqsAD9K2bDaewlSb5mTV6ouWf0IIm7hDpvQ5Ih6pHdcdQw8/y+jGOcvhgaQBME1lvKg2/nRsTVsfsi0B9PJNLGC9roY7HTopEro6wO8AknjTujWAA7Vr02KAbJKSCGV3Roj5VAXjNhmGudUfFlheYqTNydo4gkQSYY/KVcAAA=",
-  "face": [
-   0.091,
-   0.393,
-   0.623,
-   0.421
-  ]
- },
- {
   "name": "Aman",
   "reg": "R5",
   "base": "r5-a3b1ca54",

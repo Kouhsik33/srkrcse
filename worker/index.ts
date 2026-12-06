@@ -38,7 +38,14 @@ interface Env {
   CLASS_CODE?: string;
   /** Opens /admin. Without it the admin API is off. */
   ADMIN_KEY?: string;
+  /** The static site, served for every request the Worker does not handle itself. */
+  ASSETS: { fetch(request: Request): Promise<Response> };
 }
+
+/** The address people should use. Every other address for the site forwards here. */
+const MAIN_SITE = 'https://srkrcsed27.me';
+/** Addresses that forward to MAIN_SITE: the workers.dev link and the www address. */
+const forwards = (host: string) => host.endsWith('.workers.dev') || host === 'www.srkrcsed27.me';
 
 const CLASS = new Map((portraits as { reg: string; name: string }[]).map((p) => [p.reg, p.name]));
 const MAX_TRIES = 5;
@@ -514,9 +521,12 @@ function corsFor(request: Request): Record<string, string> {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    // old and secondary addresses send people to the main site, keeping the page they asked for
+    if (forwards(url.hostname.toLowerCase())) return Response.redirect(`${MAIN_SITE}${url.pathname}${url.search}`, 301);
+    // every page, image and script is a file in out/; only /api/* is handled here
+    if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
     const cors = corsFor(request);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (!url.pathname.startsWith('/api/')) return new Response('Not found', { status: 404 });
     let res: Response;
     try {
       if (!env.DB) throw fail(503, 'no_database', 'The shirts are not connected to their database yet.');

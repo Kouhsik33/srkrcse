@@ -415,6 +415,25 @@
   ]
  },
  {
+  "name": "Pawan",
+  "reg": "P3",
+  "base": "p3-b2a0b130",
+  "widths": [
+   240,
+   480,
+   580
+  ],
+  "width": 580,
+  "height": 800,
+  "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBACdASoQABYAPu1iqU2ppaOiMAgBMB2JQBdgAlRmkwGCqcm+WWw6gAD6/v2SSfky5muykRSYCrhiNkC8CMb0xdQDFvLAKeulLTgF3tJ+HoRKJXHETBeHefMcj4Q3GrNfpRaheNy8KOTlm+GOVl4SwEU+/xQ9KrzKD3vsxSMnW/ybfqjqO3fCrh38AAAA",
+  "face": [
+   0.391,
+   0.451,
+   0.498,
+   0.361
+  ]
+ },
+ {
   "name": "Srinivas",
   "reg": "P4",
   "base": "p4-44c74036",
@@ -729,6 +748,25 @@
    0.296,
    0.138,
    0.103
+  ]
+ },
+ {
+  "name": "Salman",
+  "reg": "R4",
+  "base": "r4-baefb42e",
+  "widths": [
+   240,
+   480,
+   540
+  ],
+  "width": 540,
+  "height": 800,
+  "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JYgC7MoACiVXhdqNeOqLO9YWqsAD9K2bDaewlSb5mTV6ouWf0IIm7hDpvQ5Ih6pHdcdQw8/y+jGOcvhgaQBME1lvKg2/nRsTVsfsi0B9PJNLGC9roY7HTopEro6wO8AknjTujWAA7Vr02KAbJKSCGV3Roj5VAXjNhmGudUfFlheYqTNydo4gkQSYY/KVcAAA=",
+  "face": [
+   0.091,
+   0.393,
+   0.623,
+   0.421
   ]
  },
  {

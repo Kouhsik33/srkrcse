@@ -8,11 +8,76 @@ import styles from './shirts.module.css';
 
 const CODE_KEY = 'cse-d-class-code';
 
-/** Draw once: strokes are turned into one path, scaled to a box 100 high. */
+type Pt = [number, number];
+
+const f = (n: number) => n.toFixed(1);
+
+/** Follows the pen a little behind it, so a shaky hand draws a steady line (like iPad's stabiliser). */
+function stabilise(raw: Pt[]): Pt[] {
+  if (raw.length < 3) return raw.slice();
+  const out: Pt[] = [raw[0]];
+  let [sx, sy] = raw[0];
+  for (let i = 1; i < raw.length - 1; i++) {
+    sx += (raw[i][0] - sx) * 0.3;
+    sy += (raw[i][1] - sy) * 0.3;
+    out.push([sx, sy]);
+  }
+  out.push(raw[raw.length - 1]);
+  return out;
+}
+
+/** Drops points that don't change the shape of the line (Ramer-Douglas-Peucker). */
+function simplify(pts: Pt[], tol: number): Pt[] {
+  if (pts.length < 3) return pts;
+  const [ax, ay] = pts[0];
+  const [bx, by] = pts[pts.length - 1];
+  const len = Math.hypot(bx - ax, by - ay) || 1e-9;
+  let far = 0;
+  let at = 0;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const d = Math.abs((by - ay) * pts[i][0] - (bx - ax) * pts[i][1] + bx * ay - by * ax) / len;
+    if (d > far) {
+      far = d;
+      at = i;
+    }
+  }
+  if (far <= tol) return [pts[0], pts[pts.length - 1]];
+  return [...simplify(pts.slice(0, at + 1), tol).slice(0, -1), ...simplify(pts.slice(at), tol)];
+}
+
+/** A smooth curve through the points: each point is a control point between the midpoints either side. */
+function curvePath(pts: Pt[], map: (p: Pt) => Pt): string {
+  const p = pts.map(map);
+  if (p.length === 1) return `M${f(p[0][0])} ${f(p[0][1])}L${f(p[0][0] + 0.1)} ${f(p[0][1])}`;
+  let d = `M${f(p[0][0])} ${f(p[0][1])}`;
+  for (let i = 1; i < p.length - 1; i++) {
+    const mx = (p[i][0] + p[i + 1][0]) / 2;
+    const my = (p[i][1] + p[i + 1][1]) / 2;
+    d += `Q${f(p[i][0])} ${f(p[i][1])} ${f(mx)} ${f(my)}`;
+  }
+  const last = p[p.length - 1];
+  return `${d}L${f(last[0])} ${f(last[1])}`;
+}
+
+/** Averages each point with its neighbours, which removes the small wobbles left by a shaky hand. */
+function relax(pts: Pt[]): Pt[] {
+  if (pts.length < 3) return pts;
+  return pts.map((p, i) => {
+    if (i === 0 || i === pts.length - 1) return p;
+    const a = pts[i - 1];
+    const b = pts[i + 1];
+    return [(a[0] + 2 * p[0] + b[0]) / 4, (a[1] + 2 * p[1] + b[1]) / 4] as Pt;
+  });
+}
+
+/** The stroke as it is drawn and as it is saved: the same tidying, so what you see is what is stored. */
+const tidy = (raw: Pt[]) => simplify(relax(relax(stabilise(raw))), 0.8);
+
+/** Draw once: the strokes are tidied into smooth curves, and saved as one path. */
 export function SignaturePad({ onSave, busy }: { onSave: (sig: Signature) => void; busy: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const strokes = useRef<[number, number][][]>([]);
-  const current = useRef<[number, number][] | null>(null);
+  const strokes = useRef<Pt[][]>([]);
+  const current = useRef<Pt[] | null>(null);
   const [empty, setEmpty] = useState(true);
 
   const redraw = () => {
@@ -27,14 +92,19 @@ export function SignaturePad({ onSave, busy }: { onSave: (sig: Signature) => voi
     ctx.setTransform(d, 0, 0, d, 0, 0);
     ctx.clearRect(0, 0, r.width, r.height);
     ctx.strokeStyle = '#1f3a93';
-    ctx.lineWidth = 2.6;
+    ctx.fillStyle = '#1f3a93';
+    ctx.lineWidth = 3;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    for (const s of strokes.current) {
-      ctx.beginPath();
-      s.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
-      if (s.length === 1) ctx.lineTo(s[0][0] + 0.1, s[0][1]);
-      ctx.stroke();
+    for (const raw of strokes.current) {
+      const pts = tidy(raw);
+      if (pts.length === 1) {
+        ctx.beginPath();
+        ctx.arc(pts[0][0], pts[0][1], 1.5, 0, Math.PI * 2);
+        ctx.fill();
+        continue;
+      }
+      ctx.stroke(new Path2D(curvePath(pts, (p) => p)));
     }
   };
 
@@ -45,14 +115,15 @@ export function SignaturePad({ onSave, busy }: { onSave: (sig: Signature) => voi
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  const at = (e: React.PointerEvent): [number, number] => {
+  const at = (e: React.PointerEvent): Pt => {
     const r = canvas.current!.getBoundingClientRect();
     return [e.clientX - r.left, e.clientY - r.top];
   };
 
   const toSignature = (): Signature | null => {
-    const pts = strokes.current.flat();
-    if (pts.length < 4) return null;
+    const prepared = strokes.current.map(tidy).filter((s) => s.length > 0);
+    const pts = prepared.flat();
+    if (pts.length < 2) return null;
     const xs = pts.map((p) => p[0]);
     const ys = pts.map((p) => p[1]);
     const x0 = Math.min(...xs);
@@ -62,21 +133,14 @@ export function SignaturePad({ onSave, busy }: { onSave: (sig: Signature) => voi
     if (bw < 20) return null;
     const k = 88 / Math.max(bh, bw / 12, 1);
     const pad = 6;
-    const d = strokes.current
-      .map((s) => {
-        let last: [number, number] | null = null;
-        const out: string[] = [];
-        for (const [x, y] of s) {
-          const p: [number, number] = [pad + (x - x0) * k, pad + (y - y0) * k];
-          if (last && Math.hypot(p[0] - last[0], p[1] - last[1]) < 1.2) continue;
-          out.push(`${p[0].toFixed(1)} ${p[1].toFixed(1)}`);
-          last = p;
-        }
-        if (out.length === 1) out.push(out[0]);
-        return `M${out.join('L')}`;
-      })
-      .join('');
+    const d = prepared.map((s) => curvePath(s, ([x, y]) => [pad + (x - x0) * k, pad + (y - y0) * k])).join('');
     return { d, w: Math.min(1200, Math.round(bw * k + pad * 2)) };
+  };
+
+  const clearAll = () => {
+    strokes.current = [];
+    setEmpty(true);
+    redraw();
   };
 
   return (
@@ -105,6 +169,7 @@ export function SignaturePad({ onSave, busy }: { onSave: (sig: Signature) => voi
           Sign above the line
         </span>
       </div>
+      <p className={styles.small}>Sign at your normal speed. The lines are smoothed as you draw, and tidied when you save.</p>
       <div className={styles.row}>
         <button
           type="button"
@@ -120,12 +185,16 @@ export function SignaturePad({ onSave, busy }: { onSave: (sig: Signature) => voi
         <button
           type="button"
           className={styles.ghost}
+          disabled={empty}
           onClick={() => {
-            strokes.current = [];
-            setEmpty(true);
+            strokes.current.pop();
+            if (strokes.current.length === 0) setEmpty(true);
             redraw();
           }}
         >
+          Undo
+        </button>
+        <button type="button" className={styles.ghost} onClick={clearAll}>
           Clear
         </button>
       </div>

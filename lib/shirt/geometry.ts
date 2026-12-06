@@ -170,7 +170,7 @@ export function isValidSignature(s: Signature) {
     typeof s?.d === 'string' &&
     s.d.length > 10 &&
     s.d.length < 40000 &&
-    /^[ML0-9.\s-]+$/.test(s.d) &&
+    /^[MLQ0-9.\s-]+$/.test(s.d) &&
     Number.isFinite(s.w) &&
     s.w > 10 &&
     s.w <= 1200

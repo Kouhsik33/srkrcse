@@ -8,7 +8,7 @@ import type { Signature } from './geometry';
 let all: Promise<Record<string, Signature>> | null = null;
 let fetchedAt = 0;
 
-function load() {
+export function loadSignatures() {
   if (!all || Date.now() - fetchedAt > 60_000) {
     fetchedAt = Date.now();
     // no API (local dev, or before the database is set up): cards just say "signing off"
@@ -26,7 +26,7 @@ export function useSignature(reg: string | undefined, active: boolean) {
   useEffect(() => {
     if (!active || !reg) return;
     let alive = true;
-    load().then((m) => alive && setSig(m[reg] ?? null));
+    loadSignatures().then((m) => alive && setSig(m[reg] ?? null));
     return () => {
       alive = false;
     };

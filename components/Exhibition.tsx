@@ -12,6 +12,7 @@ import { IdWall, type IdWallHandle } from './IdWall';
 import { MemoryLightbox, type FocusState } from './MemoryLightbox';
 import { ParallaxProvider } from './Parallax';
 import { PosterSky } from './PosterSky';
+import { SkySignatures } from './SkySignatures';
 import { FloatingNote } from './FloatingNote';
 import { ShirtsBar } from './shirts/ShirtsBar';
 import { ShirtsProvider, useShirts } from './shirts/ShirtsHub';
@@ -48,6 +49,7 @@ function Wall({ group, individual }: Props) {
       <ParallaxProvider>
         <div className={styles.backdrop} aria-hidden>
           <PosterSky />
+          <SkySignatures />
         </div>
         <main className={styles.stage}>
           <IdWall
